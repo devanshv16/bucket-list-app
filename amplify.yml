@@ -1,0 +1,18 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - cd bucketlistapp
+        - npm install
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    # This is where the production-ready files live after build
+    baseDirectory: bucketlistapp/dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - bucketlistapp/node_modules/**/*
